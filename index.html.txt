@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>🤖 Islam AI</title>
+<style>
+body{background:#0f172a;color:white;font-family:Arial;text-align:center}
+#chat{max-width:500px;margin:auto;background:#020617;padding:10px;border-radius:10px}
+.user{color:#38bdf8;text-align:right}
+.ai{color:#22c55e;text-align:left}
+input{width:70%;padding:10px}
+</style>
+</head>
+<body>
+
+<h2>🤖 Islam AI</h2>
+<div id="chat"></div><br>
+<input id="msg" placeholder="اكتب واضغط Enter">
+
+<script>
+const chat=document.getElementById("chat");
+const input=document.getElementById("msg");
+
+input.addEventListener("keydown",e=>{
+ if(e.key==="Enter") send();
+});
+
+function send(){
+ let text=input.value.trim();
+ if(!text) return;
+
+ chat.innerHTML+=`<p class='user'>أنت: ${text}</p>`;
+
+ let reply="مش فاهمك قوي، ممكن توضح؟";
+ if(text.includes("اسمك")) reply="اسمي Islam AI 🤖";
+ if(text.includes("السلام")) reply="وعليكم السلام 🌙";
+ if(text.includes("ازيك")) reply="تمام الحمد لله 😊";
+
+ chat.innerHTML+=`<p class='ai'>Islam AI: ${reply}</p>`;
+ input.value="";
+}
+</script>
+
+</body>
+</html>
